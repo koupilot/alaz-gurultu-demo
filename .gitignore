@@ -1,0 +1,21 @@
+# Ses dosyaları depoya girmez: gerçek TUSAŞ kayıtları yanlışlıkla
+# yüklenmesin diye hepsi dışarıda. Sentetik örnekleri kod yeniden üretir.
+*.wav
+*.WAV
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aac
+*.mp4
+*.MP4
+
+# MATLAB çalışma dosyaları (veri içerebilir)
+*.mat
+*.asv
+*.mlx~
+slprj/
+
+# Ayrıca kayıtlar için ayrılmış klasörler
+kayitlar/
+veri/
