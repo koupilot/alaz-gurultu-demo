@@ -28,13 +28,15 @@
 
 ## 3. Malzeme
 
-- **Kart:** Jetson ve/veya Raspberry Pi 5.
-- **Ses arabirimi:** USB ses kartı (kartların çoğunda yerleşik ses girişi yok).
-- **Kablo:** Ses kartının çıkışını girişine bağlayan kablo (genelde 3,5 mm erkek–erkek).
+- **Kart:** NVIDIA Jetson Orin Nano Super (8 GB); karşılaştırma için Raspberry Pi 5 (8 GB).
+- **Ses arabirimi:** Focusrite Scarlett 4i4 (4. nesil), USB.
+- **Kablo:** Kablo ve adaptör setinden, Scarlett'in hat çıkışını (TRS) kendi girişine bağlayan bir kablo.
+
+Scarlett'in yazılımdaki "loopback" özelliği kullanılmaz: o ses dijital olarak geri döner, çeviricilerden (ADC/DAC) geçmez. Ölçüm fiziksel kabloyla yapılır.
 
 ## 4. Düzenek
 
-**Bağlantı:** Kart → USB ses kartı → çıkış ──kablo──→ giriş. Kart kendi çaldığı sesi kaydeder.
+**Bağlantı:** Kart → Scarlett 4i4 (USB) → çıkış ──kablo──→ giriş. Kart kendi çaldığı sesi kaydeder.
 
 **İki ölçüm türü:**
 
@@ -54,7 +56,7 @@
 
 | Değişken | Değerler | Gerekçe |
 |---|---|---|
-| Cihaz | Jetson, Raspberry Pi 5 | |
+| Cihaz | Jetson Orin Nano Super, Raspberry Pi 5 | |
 | Tampon | 64, 128, 256 örnek (kart iyi çalışırsa 32) | 64 defterin varsayımı; 128 ve 256 yaygın güvenli değerler. Amaç takılmadan inilebilen en küçük tamponu bulmak. Literatür değeri değil, ekip seçimi. |
 | Yöntem | İşlemsiz; çentik → bant; RNNoise | |
 | Test sesi | Tarama: bütün yöntemlerde. 350 ve 1000 Hz patlamaları: işlemsiz ve çentik → bant | RNNoise frekansa bağlı bir süzgeç değil |
@@ -80,7 +82,7 @@ Her ayar (cihaz + tampon + yöntem + test sesi) için bir satır:
 
 | Sütun | İçerik |
 |---|---|
-| Cihaz | Jetson / Pi 5 (model ile) |
+| Cihaz | Jetson Orin Nano Super / Raspberry Pi 5 |
 | Tampon | 64 / 128 / 256 |
 | Yöntem | İşlemsiz / Çentik → bant / RNNoise |
 | Test sesi | Tarama / 350 Hz / 1000 Hz |
@@ -103,7 +105,7 @@ Her tek ölçüm ayrıca ham veri olarak CSV'ye yazılır. Bu dosyada gerçek ka
 | Saf tonla ölçüm | Çapraz ilişki tekrar eden periyotlar arasında yanlış kaymayı seçebilir | Kısa, yumuşatılmış ton patlaması kullanılır |
 | Küçük tamponda takılma | Ses kesilir, ölçüm bozulur | Takılma not edilir, o tampon "kullanılamaz" sayılır |
 | Kart tam hızda çalışmıyor | Enerji tasarrufu işlem süresini uzatır | Ölçümden önce performans modu açılır (Jetson'da `jetson_clocks`) |
-| USB ses kartı gerçek sistemi temsil etmiyor | Helikopterdeki ses birimlerinin (DACP / DADU) gecikmesi farklı | Sonuçlar prototipin gecikmesi olarak raporlanır, helikopterinki değil |
+| Scarlett gerçek sistemi temsil etmiyor | Helikopterdeki ses birimlerinin (DACP / DADU) gecikmesi farklı | Sonuçlar prototipin gecikmesi olarak raporlanır, helikopterinki değil |
 
 ---
 
